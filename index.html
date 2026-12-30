@@ -51,7 +51,7 @@ h1, h2, h3, .serif { font-family:var(--serif); font-weight:500; letter-spacing:-
 header.site { position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
 header.site .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:14px; padding-bottom:14px; flex-wrap:wrap; }
 .brand { font-family:var(--serif); font-size:1.7rem; color:var(--accent); text-decoration:none; line-height:1; display:inline-flex; align-items:center; gap:.4em; }
-.brand .mark, .mock .mark { width:.95em; height:.95em; flex:none; }
+.brand .mark { width:.95em; height:.95em; flex:none; }
 nav.main { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
 nav.main a { color:var(--muted); text-decoration:none; font-size:.95rem; }
 nav.main a:hover, nav.main a.active { color:var(--ink); }
@@ -88,15 +88,35 @@ article.post img { max-width:100%; border-radius:14px; }
 .hero h1 { font-size:clamp(2.6rem, 6vw, 4.2rem); line-height:1.04; margin:0 0 22px; }
 .hero p.sub { color:var(--muted); font-size:1.15rem; max-width:520px; margin:0 0 30px; }
 .hero .note { color:var(--muted); font-size:.92rem; margin:14px 0 0; }
-.mock { background:var(--surface); border:1px solid var(--line); border-radius:28px; padding:24px; box-shadow:0 30px 60px rgba(0,0,0,.18); }
-.mock .mbrand { font-family:var(--serif); color:var(--accent); font-size:1.4rem; display:flex; gap:8px; align-items:center; }
-.mock .eyebrow { margin:14px 0 4px; font-size:.65rem; }
-.mock h3 { font-size:1.5rem; margin:0 0 16px; }
-.row { display:flex; gap:12px; align-items:center; background:var(--surface-2); border-radius:16px; padding:12px 14px; margin-bottom:10px; }
-.row .av { width:40px; height:40px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:grid; place-items:center; font-size:.85rem; font-weight:600; flex:none; }
-.row b { display:block; font-size:.95rem; }
-.row span { color:var(--muted); font-size:.82rem; }
-.pill { display:flex; gap:10px; align-items:center; border:1px solid var(--line); background:var(--surface-2); border-radius:999px; padding:12px 18px; font-size:.92rem; margin-top:14px; }
+/* app screens slider */
+.hero > * { min-width:0; }
+.shots { --pw:min(240px, 68vw); }
+.shots .tabs { display:flex; justify-content:center; gap:8px; margin:0 0 18px; }
+.shots button { font:inherit; cursor:pointer; color:var(--muted); background:none; border:1px solid var(--line); border-radius:999px; }
+.shots button:hover { color:var(--ink); }
+.shots button:focus-visible, .shots .track:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.shots .tabs button { min-height:44px; padding:0 20px; font-size:.95rem; font-weight:500; }
+.shots .tabs button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+.shots .track { display:flex; gap:22px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; padding:6px calc(50% - var(--pw) / 2) 26px; -webkit-mask-image:linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image:linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.shots .track::-webkit-scrollbar { display:none; }
+.shots figure { flex:0 0 var(--pw); margin:0; scroll-snap-align:center; }
+.shots .phone { background:#000; border-radius:44px; padding:8px; box-shadow:0 0 0 1px var(--line), 0 18px 28px rgba(0,0,0,.2); }
+.shots img { display:block; width:100%; height:auto; aspect-ratio:706 / 1528; border-radius:36px; }
+.shots figcaption { margin-top:16px; text-align:center; font-size:.95rem; color:var(--muted); }
+.shots figcaption b { color:var(--ink); font-weight:600; }
+.shots .in-light { display:none; }
+:root[data-theme="light"] .shots .in-light { display:block; }
+:root[data-theme="light"] .shots .in-dark { display:none; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .shots .in-light { display:block; }
+  :root:not([data-theme="dark"]) .shots .in-dark { display:none; }
+}
+.shots .controls { display:flex; justify-content:center; align-items:center; gap:14px; }
+.shots .controls button { width:44px; height:44px; display:grid; place-items:center; padding:0; }
+.shots .controls [disabled] { opacity:.35; cursor:default; }
+.shots .dots { display:flex; gap:8px; }
+.shots .dots i { width:8px; height:8px; border-radius:50%; background:var(--line); transition:background .2s; }
+.shots .dots i.on { background:var(--accent); }
 .section { padding:80px 0; border-top:1px solid var(--line); }
 .section .center { text-align:center; max-width:680px; margin:0 auto 48px; }
 .section h2 { font-size:clamp(2rem, 4.5vw, 3rem); line-height:1.1; margin:0; }
@@ -115,7 +135,7 @@ footer.site .brand { font-size:1.5rem; display:flex; margin-bottom:6px; }
 footer.site a { color:var(--muted); }
 footer.site .links { display:flex; gap:16px; flex-wrap:wrap; }
 @media (max-width:820px) {
-  .hero { grid-template-columns:1fr; padding:48px 0 56px; gap:36px; }
+  .hero { grid-template-columns:minmax(0,1fr); padding:48px 0 56px; gap:36px; }
   .features { grid-template-columns:1fr; gap:32px; }
   .grid { grid-template-columns:1fr; }
   nav.main { gap:14px; }
@@ -143,14 +163,17 @@ footer.site .links { display:flex; gap:16px; flex-wrap:wrap; }
       <a class="btn" href="#get">Start free trial <span aria-hidden="true">→</span></a>
       <p class="note">Your personal CRM. With a lot more heart.</p>
     </div>
-    <div class="mock" aria-hidden="true">
-      <div class="mbrand"><svg class="mark" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.1" y="2.4" width="8.1" height="25.2" rx="4.05"/><rect x="19.8" y="2.4" width="8.1" height="25.2" rx="4.05"/><circle cx="15" cy="15" r="5.4"/></svg>Habaree</div>
-      <p class="eyebrow">How are you, really?</p>
-      <h3>Today’s connections</h3>
-      <div class="row"><div class="av">PP</div><div><b>Priya Patel</b><span>Share an article she’d enjoy.</span></div></div>
-      <div class="row"><div class="av">M</div><div><b>Mom</b><span>Call during Sunday afternoon tea.</span></div></div>
-      <div class="row"><div class="av">LM</div><div><b>Liam Morales</b><span>A little hello goes a long way.</span></div></div>
-      <div class="pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>Small gestures. Stronger connections.</div>
+    <div class="shots" id="shots" role="region" aria-label="Screens from the Habaree app">
+      <div class="tabs"><button type="button" data-go="0" aria-pressed="true">Personal</button><button type="button" data-go="3" aria-pressed="false">Business</button></div>
+      <div class="track" tabindex="0" aria-label="App screens, slide sideways">
+        <figure data-side="Personal"><div class="phone"><img class="in-light" src="screens/p-people-light.webp" width="706" height="1528" alt="My people in Habaree Personal: contacts grouped into Inner Circle, Family and Friends" loading="lazy" decoding="async"><img class="in-dark" src="screens/p-people-dark.webp" width="706" height="1528" alt="My people in Habaree Personal: contacts grouped into Inner Circle, Family and Friends" loading="lazy" decoding="async"></div><figcaption><b>Personal</b> · My people</figcaption></figure>
+        <figure data-side="Personal"><div class="phone"><img class="in-light" src="screens/p-profile-light.webp" width="706" height="1528" alt="A contact’s profile in Habaree Personal: ways to reach out, the relationship history and private notes" loading="lazy" decoding="async"><img class="in-dark" src="screens/p-profile-dark.webp" width="706" height="1528" alt="A contact’s profile in Habaree Personal: ways to reach out, the relationship history and private notes" loading="lazy" decoding="async"></div><figcaption><b>Personal</b> · A profile</figcaption></figure>
+        <figure data-side="Personal"><div class="phone"><img class="in-light" src="screens/p-dates-light.webp" width="706" height="1528" alt="Key dates in Habaree Personal: a birthday, an anniversary and a calendar" loading="lazy" decoding="async"><img class="in-dark" src="screens/p-dates-dark.webp" width="706" height="1528" alt="Key dates in Habaree Personal: a birthday, an anniversary and a calendar" loading="lazy" decoding="async"></div><figcaption><b>Personal</b> · Key dates</figcaption></figure>
+        <figure data-side="Business"><div class="phone"><img class="in-light" src="screens/b-contacts-light.webp" width="706" height="1528" alt="Contacts in Habaree Business: active clients, with the last hello, who looks after them and open promises" loading="lazy" decoding="async"><img class="in-dark" src="screens/b-contacts-dark.webp" width="706" height="1528" alt="Contacts in Habaree Business: active clients, with the last hello, who looks after them and open promises" loading="lazy" decoding="async"></div><figcaption><b>Business</b> · Contacts</figcaption></figure>
+        <figure data-side="Business"><div class="phone"><img class="in-light" src="screens/b-profile-light.webp" width="706" height="1528" alt="A client’s profile in Habaree Business, with the company, the owner and a rhythm" loading="lazy" decoding="async"><img class="in-dark" src="screens/b-profile-dark.webp" width="706" height="1528" alt="A client’s profile in Habaree Business, with the company, the owner and a rhythm" loading="lazy" decoding="async"></div><figcaption><b>Business</b> · A client’s profile</figcaption></figure>
+        <figure data-side="Business"><div class="phone"><img class="in-light" src="screens/b-dates-light.webp" width="706" height="1528" alt="Key dates in Habaree Business: renewals, a birthday and an anniversary" loading="lazy" decoding="async"><img class="in-dark" src="screens/b-dates-dark.webp" width="706" height="1528" alt="Key dates in Habaree Business: renewals, a birthday and an anniversary" loading="lazy" decoding="async"></div><figcaption><b>Business</b> · Key dates</figcaption></figure>
+      </div>
+      <div class="controls"><button type="button" class="prev" aria-label="Previous screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" class="next" aria-label="Next screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
   </section>
 </div>
@@ -205,6 +228,26 @@ footer.site .links { display:flex; gap:16px; flex-wrap:wrap; }
 </div></footer>
 <script>
 function toggleTheme(){var r=document.documentElement;var cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var next=cur==='light'?'dark':'light';r.setAttribute('data-theme',next);try{localStorage.setItem('theme',next);}catch(e){}}
+(function(){
+  var box=document.getElementById('shots'); if(!box) return;
+  var track=box.querySelector('.track'), figs=[].slice.call(track.children), dots=box.querySelectorAll('.dots i');
+  var tabs=box.querySelectorAll('.tabs button'), prev=box.querySelector('.prev'), next=box.querySelector('.next'), at=0;
+  var calm=matchMedia('(prefers-reduced-motion: reduce)');
+  function where(i){ var f=figs[i].getBoundingClientRect(), t=track.getBoundingClientRect(); return track.scrollLeft+f.left-t.left-(t.width-f.width)/2; }
+  function go(i){ i=Math.max(0,Math.min(figs.length-1,i)); track.scrollTo({left:where(i),behavior:calm.matches?'auto':'smooth'}); }
+  function show(){
+    var best=0, gap=Infinity;
+    figs.forEach(function(f,i){ var d=Math.abs(where(i)-track.scrollLeft); if(d<gap){ gap=d; best=i; } });
+    at=best;
+    dots.forEach(function(d,i){ d.classList.toggle('on',i===at); });
+    tabs.forEach(function(t,i){ t.setAttribute('aria-pressed',String((at>=3)===(i===1))); });
+    prev.disabled=at===0; next.disabled=at===figs.length-1;
+  }
+  tabs.forEach(function(t){ t.onclick=function(){ go(+t.getAttribute('data-go')); }; });
+  prev.onclick=function(){ go(at-1); }; next.onclick=function(){ go(at+1); };
+  track.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ e.preventDefault(); go(at+(e.key==='ArrowRight'?1:-1)); } });
+  track.addEventListener('scroll',show,{passive:true}); addEventListener('resize',show); show();
+})();
 </script>
 </body>
 </html>
